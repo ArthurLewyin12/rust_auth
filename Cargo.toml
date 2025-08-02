@@ -23,7 +23,7 @@ sqlx = { version = "0.8.6", features = [
 ] }
 tokio = { version = "1.47.0", features = ["full"] }
 tower = "0.5.2"
-tower-http = "0.6.6"
+tower-http = { version = "0.6.6", features = ["timeout"] }
 tracing = { version = "0.1.41", features = ["log"] }
 tracing-subscriber = { version = "0.3.19", features = ["env-filter"] }
 uuid = { version = "1.17.0", features = ["v4", "serde"] }

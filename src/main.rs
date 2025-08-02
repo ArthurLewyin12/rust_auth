@@ -61,6 +61,9 @@ async fn main() -> Result<(), Box<dyn error::Error>> {
             user_routes() // Routes protégées
                 .layer(AuthLayer::new(jwt_secret.clone())),
         )
+        .layer(tower_http::timeout::TimeoutLayer::new(
+            std::time::Duration::from_secs(10),
+        ))
         .with_state(app_state);
 
     let listener = tokio::net::TcpListener::bind("127.0.0.1:5000").await?;
